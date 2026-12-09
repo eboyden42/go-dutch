@@ -1,6 +1,10 @@
 package card
 
-import "fmt"
+import (
+	"fmt"
+	"iter"
+	"maps"
+)
 
 var transateRank map[Rank]string = map[Rank]string{
 	Rank(Ace):   "Ace",
@@ -24,6 +28,10 @@ func (r Rank) String() (string, error) {
 		return val, nil
 	}
 	return "", fmt.Errorf("failed to translate rank %b to string", byte(r))
+}
+
+func GetRanks() iter.Seq[Rank] {
+	return maps.Keys(transateRank)
 }
 
 func validateRank(r Rank) error {

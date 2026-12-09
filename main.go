@@ -1,7 +1,14 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+
+	"github.com/eboyden42/go-dutch/pkgs/deck"
+)
 
 func main() {
-	fmt.Println("hello dutch")
+	deck := deck.NewDeckWithJokers()
+	fmt.Println(deck.Head(10))
+	deck.Shuffle()
+	fmt.Println(deck.Head(10))
 }

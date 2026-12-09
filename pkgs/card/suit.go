@@ -2,6 +2,8 @@ package card
 
 import (
 	"fmt"
+	"iter"
+	"maps"
 )
 
 var translateSuit map[Suit]string = map[Suit]string{
@@ -16,6 +18,10 @@ func (s Suit) String() (string, error) {
 		return val, nil
 	}
 	return "", fmt.Errorf("failed to translate suit %b to a string", byte(s))
+}
+
+func GetSuits() iter.Seq[Suit] {
+	return maps.Keys(translateSuit)
 }
 
 func validateSuit(s Suit) error {
